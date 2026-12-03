@@ -5,6 +5,39 @@ This project is a revival of the now-defunct httpstatuses.com ([background](http
 [httpstatuses.io][5] is an easy to reference database of HTTP Status Codes with their definitions and helpful code references, each code is at `httpstatuses.io/code`. All standard codes are included, as are some non-standard codes that have significant presence in the wild.
 
 ## Development
+### Docker way
+
+Serve website with docker (production environment):
+
+```sh
+docker compose up
+```
+
+> [!NOTE]
+> Since the built website is static, hosting it with a Docker
+> is too much, it's better to build static website and host it with web-server.
+
+for development environment:
+
+```sh
+docker compose -f compose.dev.yaml up
+```
+
+**Build with docker:**
+
+1. Build image
+   ```sh
+   docker build --target application-prod -t httpstatuses .
+   ```
+2. Copy built static website from the container to the host:
+   ```sh
+   id=$(docker create httpstatuses)
+   docker cp "$id:/usr/src/app/build/" /tmp/httpstatuses-build/
+   docker rm -v $id
+   ```
+   Directory `/tmp/httpstatuses-build/` on the host should contain built static website.
+
+### Native way
 
 This project requires Node v18+ to build. (Consider using a version manager like [nvm](https://github.com/nvm-sh/nvm) to easily switch node versions!)
 

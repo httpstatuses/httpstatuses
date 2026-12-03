@@ -2,3 +2,5 @@ node_modules
 build
 .DS_Store
 _site
+compose.override.yaml
+.env
