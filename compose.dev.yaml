@@ -1,0 +1,17 @@
+services:
+  build_frontend:
+    build:
+      dockerfile: Dockerfile
+      context: .
+      target: application
+    entrypoint: ['sh', '-c', "rm -rf /usr/src/app/build && npm install && npm run start"]
+    ports:
+      - "${HTTP_PORT:-8080}:8080"
+    volumes:
+      - .:/usr/src/app
+    healthcheck:
+      timeout: 120s
+      start_period: 10s
+      interval: 3s
+      retries: 10
+      test: ["CMD", "test", "-f", "/usr/src/app/build/200.json"]
